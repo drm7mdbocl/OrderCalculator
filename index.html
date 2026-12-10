@@ -3,107 +3,280 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>تجميع الطلبية</title>
+  <title>تجميع الطلبية v1.0</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="تجميع الطلبية" />
-  <meta name="theme-color" id="metaTheme" content="#00468B" />
+  <meta name="theme-color" id="metaTheme" content="#F2F2F7" />
   <style>
     :root {
-      --bg: #F5F7FA; --card-bg: #00468B; --card-text: #FFFFFF; --accent: #FBCA04;
-      --header-bg: #E2E8F0; --header-text: #1E293B; --row-bg: #FFFFFF; --row-stroke: #E2E8F0;
-      --input-bg: #F8FAFC; --input-stroke: #CBD5E1; --text: #0F172A; --hint: #94A3B8; --add-text: #00468B;
+      --scale: 1;
+      --bg: #F2F2F7;
+      --card-bg: #FFFFFF;
+      --card-stroke: #E5E5EA;
+      --card-title: #8E8E93;
+      --card-total: #1C1C1E;
+      --primary-bg: #007AFF;
+      --primary-text: #FFFFFF;
+      --clear-bg: #FFEBEA;
+      --clear-text: #D70015;
+      --neutral-bg: #E5E5EA;
+      --neutral-text: #1C1C1E;
+      --header-bg: #E5E5EA;
+      --header-text: #636366;
+      --row-bg: #FFFFFF;
+      --row-stroke: #E5E5EA;
+      --input-bg: #F2F2F7;
+      --input-stroke: #E5E5EA;
+      --text: #1C1C1E;
+      --hint: #AEAEB2;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Tahoma, sans-serif;
+    }
     body {
-      margin: 0; background: var(--bg); color: var(--text);
-      padding: calc(12px + env(safe-area-inset-top)) 12px calc(36px + env(safe-area-inset-bottom)) 12px;
-      max-width: 560px; margin-inline: auto;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: calc(10px + env(safe-area-inset-top)) 12px calc(36px + env(safe-area-inset-bottom)) 12px;
+      max-width: 560px;
+      margin-inline: auto;
     }
-    .sticky-top { position: sticky; top: 0; z-index: 10; background: var(--bg); padding-top: 6px; padding-bottom: 4px; }
+    .sticky-top {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--bg);
+      padding-top: 4px;
+      padding-bottom: 4px;
+    }
     .total-card {
-      background: var(--card-bg); color: var(--card-text); border-radius: 14px; padding: 14px 16px;
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      background: var(--card-bg);
+      border: 1px solid var(--card-stroke);
+      border-radius: 16px;
+      padding: calc(13px * var(--scale)) 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
     }
-    .total-card .label { font-size: 20px; font-weight: 700; }
-    .total-card .value { font-size: 26px; font-weight: 800; color: var(--accent); direction: ltr; unicode-bidi: isolate; }
-    .actions { display: grid; grid-template-columns: 0.9fr 1.15fr 0.9fr 0.85fr; gap: 6px; margin-bottom: 10px; }
+    .total-card .label {
+      font-size: calc(17px * var(--scale));
+      font-weight: 700;
+      color: var(--card-title);
+    }
+    .total-card .value {
+      font-size: calc(27px * var(--scale));
+      font-weight: 800;
+      color: var(--card-total);
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1.25fr 0.55fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
     .actions button {
-      border: none; border-radius: 10px; height: 44px; padding: 0 4px;
-      color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
+      border: none;
+      border-radius: 11px;
+      height: 40px;
+      padding: 0 4px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .btn-save { background: #1B873F; }
-    .btn-history { background: #334155; }
-    .btn-clear { background: #C62828; }
-    .btn-theme { background: #0284C7; }
+    .btn-save { background: var(--primary-bg); color: var(--primary-text); }
+    .btn-clear { background: var(--clear-bg); color: var(--clear-text); }
+    .btn-history { background: var(--neutral-bg); color: var(--neutral-text); }
+    .btn-settings { background: var(--neutral-bg); color: var(--neutral-text); font-size: 17px !important; }
+
     .header-row {
-      display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 6px;
-      background: var(--header-bg); color: var(--header-text); border-radius: 10px;
-      padding: 10px 8px; font-weight: 700; text-align: center; margin-bottom: 6px; font-size: 15px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.1fr;
+      gap: 6px;
+      background: var(--header-bg);
+      color: var(--header-text);
+      border-radius: 11px;
+      padding: 8px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 6px;
+      font-size: calc(14px * var(--scale));
     }
     .row {
-      display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 6px; align-items: center;
-      background: var(--row-bg); border: 1px solid var(--row-stroke); border-radius: 10px;
-      padding: 6px; margin-bottom: 6px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.1fr;
+      gap: calc(6px * var(--scale));
+      align-items: center;
+      background: var(--row-bg);
+      border: 1px solid var(--row-stroke);
+      border-radius: 13px;
+      padding: calc(6px * var(--scale));
+      margin-bottom: calc(6px * var(--scale));
     }
     .row input {
-      width: 100%; height: 42px; border: 1px solid var(--input-stroke); border-radius: 8px;
-      background: var(--input-bg); color: var(--text); text-align: center; font-size: 16px;
-      outline: none; direction: ltr; unicode-bidi: plaintext;
+      width: 100%;
+      height: calc(42px * var(--scale));
+      border: 1px solid var(--input-stroke);
+      border-radius: 10px;
+      background: var(--input-bg);
+      color: var(--text);
+      text-align: center;
+      font-size: calc(16px * var(--scale));
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      direction: ltr;
+      unicode-bidi: plaintext;
     }
     .row input::placeholder { color: var(--hint); }
-    .row input:focus { border-color: var(--card-bg); }
+    .row input:focus { border-color: var(--primary-bg); }
     .row .line-total {
-      text-align: center; font-weight: 700; font-size: 16px; color: var(--text);
-      direction: ltr; unicode-bidi: isolate;
+      text-align: center;
+      font-weight: 700;
+      font-size: calc(16px * var(--scale));
+      color: var(--text);
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
     }
     .btn-add {
-      width: 100%; margin-top: 8px; height: 44px; border-radius: 10px;
-      border: 1px solid var(--input-stroke); background: var(--row-bg); color: var(--add-text);
-      font-size: 15px; font-weight: 700; cursor: pointer;
+      width: 100%;
+      margin-top: 8px;
+      height: calc(44px * var(--scale));
+      border-radius: 13px;
+      border: 1px solid var(--row-stroke);
+      background: var(--row-bg);
+      color: var(--primary-bg);
+      font-size: calc(14px * var(--scale));
+      font-weight: 700;
+      cursor: pointer;
     }
     .toast {
-      position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
-      background: #1E293B; color: #fff; padding: 10px 18px; border-radius: 24px;
-      font-size: 14px; opacity: 0; transition: opacity 0.2s; pointer-events: none; z-index: 60; white-space: nowrap;
+      position: fixed;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1C1C1E;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 24px;
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+      z-index: 60;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
     }
     .toast.show { opacity: 1; }
+
     .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
-      z-index: 40; align-items: center; justify-content: center; padding: 16px;
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 40;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
     .modal-bg.open { display: flex; }
     .modal {
-      background: var(--row-bg); color: var(--text); border: 1px solid var(--row-stroke);
-      border-radius: 14px; width: 100%; max-width: 420px; max-height: 80vh;
-      display: flex; flex-direction: column; overflow: hidden;
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--card-stroke);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 420px;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.22);
     }
     .modal-header {
-      padding: 14px 16px; background: var(--card-bg); color: var(--card-text);
-      font-weight: 700; display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--card-stroke);
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .modal-body { padding: 12px; overflow-y: auto; flex: 1; }
+    .modal-body { padding: 14px 16px; overflow-y: auto; flex: 1; }
+    .section-label { font-size: 13px; font-weight: 700; margin-bottom: 8px; opacity: 0.85; }
+    .zoom-row { display: flex; align-items: center; gap: 6px; margin-bottom: 16px; }
+    .zoom-val { flex: 1; text-align: center; font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; }
+    .pill-btn {
+      border: none;
+      border-radius: 10px;
+      height: 38px;
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+    .nav-choice {
+      border: none;
+      border-radius: 10px;
+      height: 40px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--neutral-bg);
+      color: var(--neutral-text);
+    }
+    .nav-choice.active { background: var(--primary-bg); color: var(--primary-text); }
+
+    .theme-option {
+      width: 100%;
+      text-align: right;
+      padding: 11px 12px;
+      margin-bottom: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--row-stroke);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .theme-option.active { border-color: var(--primary-bg); font-weight: 700; }
+    .theme-dot { width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; }
+
     .history-item {
-      border: 1px solid var(--row-stroke); border-radius: 10px; padding: 10px;
-      margin-bottom: 8px; background: var(--input-bg);
+      border: 1px solid var(--row-stroke);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: var(--input-bg);
     }
     .history-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 6px; gap: 8px; }
-    .history-details { font-size: 13px; white-space: pre-line; direction: ltr; text-align: right; opacity: 0.9; }
+    .history-details { font-size: 13px; white-space: pre-line; direction: ltr; text-align: right; opacity: 0.9; font-variant-numeric: tabular-nums; }
     .history-actions { display: flex; gap: 6px; margin-top: 8px; }
     .history-actions button {
-      flex: 1; border: none; border-radius: 6px; padding: 8px; font-size: 13px; font-weight: 700; cursor: pointer; color: #fff;
+      flex: 1;
+      border: none;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .theme-option {
-      width: 100%; text-align: right; padding: 12px 14px; margin-bottom: 8px; border-radius: 10px;
-      border: 1px solid var(--row-stroke); background: var(--input-bg); color: var(--text);
-      font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
-    }
-    .theme-dot { width: 20px; height: 20px; border-radius: 50%; display: inline-block; border: 2px solid rgba(0,0,0,0.15); }
-    .modal-footer { padding: 10px 12px; border-top: 1px solid var(--row-stroke); display: flex; gap: 8px; }
-    .modal-footer button { flex: 1; padding: 10px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .modal-footer { padding: 10px 14px; border-top: 1px solid var(--card-stroke); display: flex; gap: 8px; }
+    .modal-footer button { flex: 1; height: 40px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -114,9 +287,9 @@
     </div>
     <div class="actions">
       <button class="btn-save" onclick="saveOrder()">حفظ</button>
+      <button class="btn-clear" onclick="clearTable()">مسح الكل</button>
       <button class="btn-history" id="historyBtn" onclick="openHistory()">السجل (0)</button>
-      <button class="btn-clear" onclick="clearTable()">تنظيف</button>
-      <button class="btn-theme" onclick="openThemeModal()">الألوان</button>
+      <button class="btn-settings" onclick="openSettings()" aria-label="الإعدادات">⚙</button>
     </div>
     <div class="header-row">
       <div>الكمية</div>
@@ -128,6 +301,7 @@
   <div id="rowsContainer"></div>
   <button class="btn-add" onclick="addRow()">+ إضافة صف جديد</button>
 
+  <!-- نافذة السجل -->
   <div class="modal-bg" id="historyModal" onclick="if(event.target===this)closeModal('historyModal')">
     <div class="modal">
       <div class="modal-header">
@@ -136,19 +310,40 @@
       </div>
       <div class="modal-body" id="historyList"></div>
       <div class="modal-footer">
-        <button style="background:#C62828;color:#fff" onclick="clearAllHistory()">مسح السجل</button>
-        <button style="background:#E2E8F0;color:#0F172A" onclick="closeModal('historyModal')">إغلاق</button>
+        <button style="background:var(--clear-bg);color:var(--clear-text)" onclick="clearAllHistory()">مسح السجل</button>
+        <button style="background:var(--neutral-bg);color:var(--neutral-text)" onclick="closeModal('historyModal')">إغلاق</button>
       </div>
     </div>
   </div>
 
-  <div class="modal-bg" id="themeModal" onclick="if(event.target===this)closeModal('themeModal')">
+  <!-- نافذة الإعدادات والمظهر -->
+  <div class="modal-bg" id="settingsModal" onclick="if(event.target===this)closeModal('settingsModal')">
     <div class="modal">
       <div class="modal-header">
-        <span>اختر الثيم والألوان</span>
-        <span style="cursor:pointer;font-size:20px" onclick="closeModal('themeModal')">✕</span>
+        <span>الإعدادات والمظهر (v1.0)</span>
+        <span style="cursor:pointer;font-size:20px" onclick="closeModal('settingsModal')">✕</span>
       </div>
-      <div class="modal-body" id="themeList"></div>
+      <div class="modal-body">
+        <div class="section-label">حجم العرض (التكبير والتصغير)</div>
+        <div class="zoom-row">
+          <button class="pill-btn" style="background:var(--neutral-bg);color:var(--neutral-text)" onclick="changeScale(-0.1)">تصغير −</button>
+          <div class="zoom-val" id="scaleVal">100%</div>
+          <button class="pill-btn" style="background:var(--neutral-bg);color:var(--neutral-text)" onclick="resetScale()">100%</button>
+          <button class="pill-btn" style="background:var(--primary-bg);color:var(--primary-text)" onclick="changeScale(0.1)">تكبير +</button>
+        </div>
+
+        <div class="section-label">اتجاه التنقل بزر Enter</div>
+        <div class="nav-row">
+          <button class="nav-choice" id="navVertBtn" onclick="setNavMode(false)">رأسي (للأسفل)</button>
+          <button class="nav-choice" id="navHorizBtn" onclick="setNavMode(true)">أفقي (كمية ثم سعر)</button>
+        </div>
+
+        <div class="section-label">الثيمات</div>
+        <div id="themeList"></div>
+      </div>
+      <div class="modal-footer">
+        <button style="background:var(--primary-bg);color:var(--primary-text)" onclick="closeModal('settingsModal')">تم</button>
+      </div>
     </div>
   </div>
 
@@ -156,29 +351,45 @@
 
   <script>
     const STORAGE_KEY = "order_calc_saved_v1";
-    const THEME_KEY = "order_calc_theme_v1";
+    const THEME_KEY = "order_calc_theme_v2";
+    const NAV_KEY = "order_calc_nav_horiz";
+    const SCALE_KEY = "order_calc_scale_v1";
 
     const THEMES = [
-      { name: "أزرق كلاسيكي", bg: "#F5F7FA", cardBg: "#00468B", cardText: "#FFFFFF", accent: "#FBCA04", headerBg: "#E2E8F0", headerText: "#1E293B", rowBg: "#FFFFFF", rowStroke: "#E2E8F0", inputBg: "#F8FAFC", inputStroke: "#CBD5E1", text: "#0F172A", hint: "#94A3B8", addText: "#00468B" },
-      { name: "الوضع الليلي (داكن)", bg: "#0F172A", cardBg: "#1E293B", cardText: "#F8FAFC", accent: "#38BDF8", headerBg: "#1E293B", headerText: "#CBD5E1", rowBg: "#1E293B", rowStroke: "#334155", inputBg: "#0F172A", inputStroke: "#475569", text: "#F8FAFC", hint: "#64748B", addText: "#38BDF8" },
-      { name: "أخضر زمردي", bg: "#F0FDF4", cardBg: "#065F46", cardText: "#FFFFFF", accent: "#FDE047", headerBg: "#DCFCE7", headerText: "#064E3B", rowBg: "#FFFFFF", rowStroke: "#BBF7D0", inputBg: "#F8FAFC", inputStroke: "#86EFAC", text: "#0F172A", hint: "#94A3B8", addText: "#065F46" },
-      { name: "بنفسجي ملكي", bg: "#FAF5FF", cardBg: "#5B21B6", cardText: "#FFFFFF", accent: "#FDE047", headerBg: "#EDE9FE", headerText: "#4C1D95", rowBg: "#FFFFFF", rowStroke: "#DDD6FE", inputBg: "#F8FAFC", inputStroke: "#C4B5FD", text: "#0F172A", hint: "#94A3B8", addText: "#5B21B6" },
-      { name: "رمادي هادئ", bg: "#F8FAFC", cardBg: "#1E293B", cardText: "#FFFFFF", accent: "#FFFFFF", headerBg: "#E2E8F0", headerText: "#1E293B", rowBg: "#FFFFFF", rowStroke: "#E2E8F0", inputBg: "#F1F5F9", inputStroke: "#CBD5E1", text: "#0F172A", hint: "#94A3B8", addText: "#1E293B" }
+      { name: "أبيض ناصع (Apple Light)", swatch: "#007AFF", bg: "#F2F2F7", cardBg: "#FFFFFF", cardStroke: "#E5E5EA", cardTitle: "#8E8E93", cardTotal: "#1C1C1E", primaryBg: "#007AFF", primaryText: "#FFFFFF", clearBg: "#FFEBEA", clearText: "#D70015", neutralBg: "#E5E5EA", neutralText: "#1C1C1E", headerBg: "#E5E5EA", headerText: "#636366", rowBg: "#FFFFFF", rowStroke: "#E5E5EA", inputBg: "#F2F2F7", inputStroke: "#E5E5EA", text: "#1C1C1E", hint: "#AEAEB2" },
+      { name: "أسود ليلي (Apple Dark)", swatch: "#0A84FF", bg: "#000000", cardBg: "#1C1C1E", cardStroke: "#2C2C2E", cardTitle: "#8E8E93", cardTotal: "#FFFFFF", primaryBg: "#0A84FF", primaryText: "#FFFFFF", clearBg: "#321C1E", clearText: "#FF453A", neutralBg: "#2C2C2E", neutralText: "#F2F2F7", headerBg: "#1C1C1E", headerText: "#8E8E93", rowBg: "#1C1C1E", rowStroke: "#2C2C2E", inputBg: "#2C2C2E", inputStroke: "#3A3A3C", text: "#FFFFFF", hint: "#636366" },
+      { name: "تيتانيوم دافئ (Titanium)", swatch: "#57534E", bg: "#F5F4F0", cardBg: "#FFFFFF", cardStroke: "#E6E2DA", cardTitle: "#8A8275", cardTotal: "#292524", primaryBg: "#44403C", primaryText: "#FAFAF9", clearBg: "#FCE8E6", clearText: "#B91C1C", neutralBg: "#E7E5E4", neutralText: "#292524", headerBg: "#EAE6DF", headerText: "#57534E", rowBg: "#FFFFFF", rowStroke: "#E6E2DA", inputBg: "#F7F5F2", inputStroke: "#E6E2DA", text: "#292524", hint: "#A8A29E" },
+      { name: "أخضر هادئ (Alpine Sage)", swatch: "#2D6A4F", bg: "#F2F5F3", cardBg: "#FFFFFF", cardStroke: "#DCE4DF", cardTitle: "#64746B", cardTotal: "#18261F", primaryBg: "#2D6A4F", primaryText: "#FFFFFF", clearBg: "#FDE8E8", clearText: "#C81E1E", neutralBg: "#E1E8E4", neutralText: "#18261F", headerBg: "#E3EAE6", headerText: "#4A5D53", rowBg: "#FFFFFF", rowStroke: "#DCE4DF", inputBg: "#F5F8F6", inputStroke: "#DCE4DF", text: "#18261F", hint: "#94A39B" },
+      { name: "أزرق ليلي (Midnight Pro)", swatch: "#38BDF8", bg: "#0B1120", cardBg: "#131C31", cardStroke: "#1E293B", cardTitle: "#94A3B8", cardTotal: "#F8FAFC", primaryBg: "#38BDF8", primaryText: "#0B1120", clearBg: "#331922", clearText: "#FB7185", neutralBg: "#1E293B", neutralText: "#E2E8F0", headerBg: "#131C31", headerText: "#94A3B8", rowBg: "#131C31", rowStroke: "#1E293B", inputBg: "#1E293B", inputStroke: "#334155", text: "#F8FAFC", hint: "#64748B" }
     ];
 
     const rowsContainer = document.getElementById("rowsContainer");
     const grandTotalEl = document.getElementById("grandTotal");
     const historyBtn = document.getElementById("historyBtn");
-    let currentGrandTotal = 0;
 
-    function applyTheme(idx) {
-      const i = (idx >= 0 && idx < THEMES.length) ? idx : 0;
-      const t = THEMES[i];
+    let currentGrandTotal = 0;
+    let currentThemeIndex = parseInt(localStorage.getItem(THEME_KEY) || "0", 10);
+    if (isNaN(currentThemeIndex) || currentThemeIndex < 0 || currentThemeIndex >= THEMES.length) currentThemeIndex = 0;
+
+    let isHorizontalNav = localStorage.getItem(NAV_KEY) === "1";
+    let uiScale = parseFloat(localStorage.getItem(SCALE_KEY) || "1");
+    if (isNaN(uiScale) || uiScale < 0.8 || uiScale > 1.4) uiScale = 1;
+
+    function applyThemeAndScale() {
+      const t = THEMES[currentThemeIndex];
       const r = document.documentElement.style;
+      r.setProperty("--scale", String(uiScale));
       r.setProperty("--bg", t.bg);
       r.setProperty("--card-bg", t.cardBg);
-      r.setProperty("--card-text", t.cardText);
-      r.setProperty("--accent", t.accent);
+      r.setProperty("--card-stroke", t.cardStroke);
+      r.setProperty("--card-title", t.cardTitle);
+      r.setProperty("--card-total", t.cardTotal);
+      r.setProperty("--primary-bg", t.primaryBg);
+      r.setProperty("--primary-text", t.primaryText);
+      r.setProperty("--clear-bg", t.clearBg);
+      r.setProperty("--clear-text", t.clearText);
+      r.setProperty("--neutral-bg", t.neutralBg);
+      r.setProperty("--neutral-text", t.neutralText);
       r.setProperty("--header-bg", t.headerBg);
       r.setProperty("--header-text", t.headerText);
       r.setProperty("--row-bg", t.rowBg);
@@ -187,20 +398,55 @@
       r.setProperty("--input-stroke", t.inputStroke);
       r.setProperty("--text", t.text);
       r.setProperty("--hint", t.hint);
-      r.setProperty("--add-text", t.addText);
-      document.getElementById("metaTheme").setAttribute("content", t.cardBg);
-      localStorage.setItem(THEME_KEY, String(i));
+      document.getElementById("metaTheme").setAttribute("content", t.bg);
     }
 
-    function openThemeModal() {
-      const current = parseInt(localStorage.getItem(THEME_KEY) || "0", 10);
+    function changeScale(delta) {
+      const next = Math.round((uiScale + delta) * 10) / 10;
+      if (next >= 0.8 && next <= 1.4) {
+        uiScale = next;
+        localStorage.setItem(SCALE_KEY, String(uiScale));
+        document.getElementById("scaleVal").textContent = Math.round(uiScale * 100) + "%";
+        applyThemeAndScale();
+      }
+    }
+
+    function resetScale() {
+      uiScale = 1.0;
+      localStorage.setItem(SCALE_KEY, "1");
+      document.getElementById("scaleVal").textContent = "100%";
+      applyThemeAndScale();
+    }
+
+    function setNavMode(horiz) {
+      isHorizontalNav = horiz;
+      localStorage.setItem(NAV_KEY, horiz ? "1" : "0");
+      document.getElementById("navVertBtn").classList.toggle("active", !horiz);
+      document.getElementById("navHorizBtn").classList.toggle("active", horiz);
+    }
+
+    function selectTheme(idx) {
+      currentThemeIndex = idx;
+      localStorage.setItem(THEME_KEY, String(idx));
+      applyThemeAndScale();
+      renderThemeList();
+    }
+
+    function renderThemeList() {
       document.getElementById("themeList").innerHTML = THEMES.map((t, i) => `
-        <button class="theme-option" onclick="applyTheme(${i});closeModal('themeModal')">
-          <span>${i === current ? "✓ " : ""}${t.name}</span>
-          <span class="theme-dot" style="background:${t.cardBg}"></span>
+        <button class="theme-option ${i === currentThemeIndex ? "active" : ""}" onclick="selectTheme(${i})">
+          <span class="theme-dot" style="background:${t.swatch}"></span>
+          <span>${i === currentThemeIndex ? "✓  " : ""}${t.name}</span>
         </button>
       `).join("");
-      document.getElementById("themeModal").classList.add("open");
+    }
+
+    function openSettings() {
+      document.getElementById("scaleVal").textContent = Math.round(uiScale * 100) + "%";
+      document.getElementById("navVertBtn").classList.toggle("active", !isHorizontalNav);
+      document.getElementById("navHorizBtn").classList.toggle("active", isHorizontalNav);
+      renderThemeList();
+      document.getElementById("settingsModal").classList.add("open");
     }
 
     function normalizeInput(el) {
@@ -239,16 +485,28 @@
       setTimeout(() => t.classList.remove("show"), 1800);
     }
 
-    function focusNextRow(currentRow, cls) {
-      let nextRow = currentRow.nextElementSibling;
-      if (!nextRow) {
-        addRow();
-        nextRow = currentRow.nextElementSibling;
-      }
-      const target = nextRow.querySelector("." + cls);
-      if (target) {
-        target.focus();
-        target.scrollIntoView({ behavior: "smooth", block: "center" });
+    function handleEnterNav(currentRow, cls, currentInput) {
+      if (isHorizontalNav) {
+        if (cls === "qty") {
+          const priceInp = currentRow.querySelector(".price");
+          if (priceInp) priceInp.focus();
+        } else {
+          const nextRow = currentRow.nextElementSibling;
+          if (nextRow) {
+            const nextQty = nextRow.querySelector(".qty");
+            if (nextQty) { nextQty.focus(); nextQty.scrollIntoView({ behavior: "smooth", block: "center" }); }
+          } else {
+            currentInput.blur();
+          }
+        }
+      } else {
+        const nextRow = currentRow.nextElementSibling;
+        if (nextRow) {
+          const target = nextRow.querySelector("." + cls);
+          if (target) { target.focus(); target.scrollIntoView({ behavior: "smooth", block: "center" }); }
+        } else {
+          currentInput.blur();
+        }
       }
     }
 
@@ -266,7 +524,7 @@
         inp.addEventListener("keydown", (e) => {
           if (e.key === "Enter") {
             e.preventDefault();
-            focusNextRow(div, cls);
+            handleEnterNav(div, cls, inp);
           }
         });
       });
@@ -296,7 +554,7 @@
       grandTotalEl.textContent = "0";
       const first = rowsContainer.querySelector(".qty");
       if (first) first.focus();
-      showToast("تم تنظيف الجدول");
+      showToast("تم مسح الكل");
     }
 
     function getHistory() {
@@ -334,7 +592,7 @@
       const history = getHistory();
       const list = document.getElementById("historyList");
       if (!history.length) {
-        list.innerHTML = `<div style="text-align:center;opacity:0.6;padding:20px">الذاكرة فارغة</div>`;
+        list.innerHTML = `<div style="text-align:center;opacity:0.6;padding:24px">الذاكرة فارغة</div>`;
       } else {
         list.innerHTML = history.map((item, i) => `
           <div class="history-item">
@@ -344,8 +602,8 @@
             </div>
             <div class="history-details">${item.details}</div>
             <div class="history-actions">
-              <button style="background:#00468B" onclick="copyItem(${i})">نسخ</button>
-              <button style="background:#C62828" onclick="deleteItem(${i})">حذف</button>
+              <button style="background:var(--primary-bg);color:var(--primary-text)" onclick="copyItem(${i})">نسخ</button>
+              <button style="background:var(--clear-bg);color:var(--clear-text)" onclick="deleteItem(${i})">حذف</button>
             </div>
           </div>
         `).join("");
@@ -385,8 +643,8 @@
       showToast("تم مسح السجل");
     }
 
-    applyTheme(parseInt(localStorage.getItem(THEME_KEY) || "0", 10));
-    for (let i = 0; i < 12; i++) addRow();
+    applyThemeAndScale();
+    for (let i = 0; i < 10; i++) addRow();
     updateHistoryCount();
 
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {

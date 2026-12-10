@@ -1,8 +1,12 @@
-const CACHE_NAME = "order-calc-v1";
+const CACHE_NAME = "order-calc-v1.0";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
+  e.waitUntil(
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(ASSETS.map((url) => cache.add(new Request(url, { cache: "reload" }))))
+    )
+  );
   self.skipWaiting();
 });
 
